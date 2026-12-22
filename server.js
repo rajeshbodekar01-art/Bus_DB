@@ -20,7 +20,7 @@ connectDB();
 
 // Middleware
 app.use(cors({
-    origin: ['*'],
+    origin:' https://mharajabus.netlify.app',
     credentials: true
 }));
 app.use(express.json());
