@@ -34,6 +34,22 @@ const fileFilter = (req, file, cb) => {
         cb(new Error('Only image files (jpeg, jpg, png, webp) are allowed'));
     }
 };
+router.get('/available-buses', async (req, res) => {
+    try {
+        const buses = await Bus.find().sort({ createdAt: -1 });
+        res.json({
+            success: true,
+            count: buses.length,
+            buses
+        });
+    } catch (error) {
+        console.error('Get available buses error:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Server error fetching available buses'
+        });
+    }
+});
 
 const upload = multer({
     storage,
